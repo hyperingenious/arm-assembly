@@ -2,11 +2,14 @@
 .global _start
 
 _start:
-        ldr r0, =10
-        b other
-        ldr r0, =13371337
+	ldr r0, =#0
 
-other:
-        cmp r0, #10
-        ldreq r1, =0xFEFE
+loop:
+	cmp r0, #10
+	bge end
 
+	add r0, r0, #1
+	b loop
+
+end:
+	b _start
